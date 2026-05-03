@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Dish Harmony brand palette ===
+       #162C1A deep forest, #2B442F dark green, #82B676 soft green,
+       #E39550 warm orange, #C896D4 soft purple */
+
+    /* App surface (mostly white/cream for readability) */
+    --background: 40 33% 98%;
+    --foreground: 130 33% 12%;            /* deep forest as text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 130 33% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 130 33% 12%;
+
+    /* Primary action = warm orange */
+    --primary: 27 73% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary surface = subtle cream */
+    --secondary: 40 30% 94%;
+    --secondary-foreground: 130 33% 14%;
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 130 8% 38%;
+
+    /* Accent = soft green tint */
+    --accent: 105 28% 90%;
+    --accent-foreground: 130 33% 18%;
+
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 18% 88%;
+    --input: 40 18% 88%;
+    --ring: 27 73% 60%;
+
+    --radius: 1rem;
+
+    /* === Brand tokens (raw HSL) === */
+    --brand-forest: 130 33% 12%;          /* #162C1A */
+    --brand-dark:   130 22% 22%;          /* #2B442F */
+    --brand-soft:   105 31% 59%;          /* #82B676 */
+    --brand-orange: 27 73% 60%;           /* #E39550 */
+    --brand-purple: 285 43% 71%;          /* #C896D4 */
+    --brand-cream:  40 33% 97%;
+
+    /* Legacy wellness aliases (kept so existing code keeps working) */
+    --wellness-green: 105 31% 59%;
+    --wellness-green-light: 105 28% 92%;
+    --wellness-cream: 40 33% 97%;
+    --wellness-warm: 30 30% 95%;
+    --wellness-charcoal: 130 33% 14%;
+    --wellness-muted: 130 8% 40%;
+    --wellness-gold: 38 78% 56%;
+    --wellness-blue: 285 43% 71%;         /* repurposed → purple insight tint */
+    --wellness-orange: 27 73% 60%;
+    --wellness-red: 0 65% 55%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(130 33% 12% / 0.05);
+    --shadow-md: 0 6px 18px -6px hsl(130 33% 12% / 0.10);
+    --shadow-lg: 0 14px 38px -10px hsl(130 33% 12% / 0.18);
+    --shadow-glow-orange: 0 8px 24px -6px hsl(27 73% 60% / 0.45);
+    --shadow-glow-soft:   0 8px 24px -6px hsl(105 31% 59% / 0.40);
+    --shadow-glow-purple: 0 8px 24px -6px hsl(285 43% 71% / 0.45);
+
+    /* Gradients */
+    --gradient-forest: linear-gradient(160deg, hsl(var(--brand-forest)) 0%, hsl(var(--brand-dark)) 100%);
+    --gradient-orange: linear-gradient(135deg, hsl(27 73% 64%) 0%, hsl(22 80% 54%) 100%);
+    --gradient-soft:   linear-gradient(135deg, hsl(105 35% 64%) 0%, hsl(140 28% 50%) 100%);
+    --gradient-purple: linear-gradient(135deg, hsl(285 50% 76%) 0%, hsl(275 40% 64%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  /* Mobile containment: prevent any element from causing horizontal scroll
+     on small screens. Desktop is wider than the inner mobile shell so it is
+     unaffected (no max-width is forced on desktop). */
+  html, body, #root {
+    @apply max-w-full;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Long restaurant/dish names should wrap inside their container instead
+     of overflowing the card on narrow viewports. */
+  h1, h2, h3, h4, h5, h6, p, li, span, a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .font-display {
+    font-family: 'Oswald', 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  /* Cards */
+  .wellness-card {
+    @apply bg-card rounded-2xl border border-border p-4;
+    box-shadow: var(--shadow-md);
+  }
+  .brand-card {
+    @apply bg-card rounded-3xl border border-border/70 p-5;
+    box-shadow: var(--shadow-md);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .brand-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  /* Chips */
+  .wellness-chip {
+    @apply inline-flex items-center px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer select-none;
+  }
+  .wellness-chip-inactive {
+    @apply bg-card text-foreground/80 border border-border hover:border-foreground/30;
+  }
+  .wellness-chip-active {
+    background: hsl(var(--brand-soft) / 0.20);
+    color: hsl(var(--brand-forest));
+    border: 1px solid hsl(var(--brand-soft) / 0.7);
+    box-shadow: 0 2px 8px -2px hsl(var(--brand-soft) / 0.4);
+  }
+  .wellness-tag { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium; }
+
+  /* Buttons */
+  .btn-press { transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease; }
+  .btn-press:active { transform: scale(0.97); }
+
+  .btn-primary {
+    @apply btn-press inline-flex items-center justify-center w-full py-3.5 rounded-2xl font-semibold text-sm text-white;
+    background: var(--gradient-orange);
+    box-shadow: var(--shadow-glow-orange);
+  }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-primary:disabled { opacity: 0.55; box-shadow: none; }
+
+  .btn-secondary {
+    @apply btn-press inline-flex items-center justify-center w-full py-3 rounded-2xl font-medium text-sm;
+    background: hsl(var(--brand-soft) / 0.15);
+    color: hsl(var(--brand-forest));
+    border: 1px solid hsl(var(--brand-soft) / 0.5);
+  }
+  .btn-secondary:hover { background: hsl(var(--brand-soft) / 0.22); }
+
+  .btn-ghost {
+    @apply btn-press inline-flex items-center justify-center w-full py-3 rounded-2xl font-medium text-sm border border-border bg-card text-foreground;
+  }
+  .btn-ghost:hover { background: hsl(var(--secondary)); }
+
+  .btn-sage {
+    @apply btn-press inline-flex items-center justify-center w-full py-3 rounded-2xl font-semibold text-sm;
+    background: var(--gradient-orange);
+    color: hsl(var(--brand-forest));
+    box-shadow: var(--shadow-glow-orange);
+  }
+
+  .btn-purple {
+    @apply btn-press inline-flex items-center justify-center w-full py-3 rounded-2xl font-semibold text-sm text-white;
+    background: var(--gradient-purple);
+    box-shadow: var(--shadow-glow-purple);
+  }
+  .btn-purple:hover { filter: brightness(1.05); }
+  .btn-purple:disabled { opacity: 0.55; box-shadow: none; }
+
+  .btn-forest {
+    @apply btn-press inline-flex items-center justify-center w-full py-3.5 rounded-2xl font-semibold text-sm text-white;
+    background: var(--gradient-forest);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-forest:hover { filter: brightness(1.12); box-shadow: var(--shadow-lg); }
+  .btn-forest:active { filter: brightness(0.95); }
+  .btn-forest:disabled { opacity: 0.6; box-shadow: none; }
+
+  /* Brand surfaces */
+  .brand-forest { background: var(--gradient-forest); color: white; }
+  .brand-orange-fill { background: var(--gradient-orange); color: white; }
+  .brand-soft-fill   { background: var(--gradient-soft); color: white; }
+  .brand-purple-fill { background: var(--gradient-purple); color: white; }
+
+  .text-brand-forest { color: hsl(var(--brand-forest)); }
+  .text-brand-soft   { color: hsl(var(--brand-soft)); }
+  .text-brand-orange { color: hsl(var(--brand-orange)); }
+  .text-brand-purple { color: hsl(var(--brand-purple)); }
+
+  /* Gentle animated background lines */
+  .brand-lines-bg {
+    background-image:
+      radial-gradient(circle at 12% 18%, hsl(var(--brand-soft) / 0.08) 0, transparent 35%),
+      radial-gradient(circle at 88% 82%, hsl(var(--brand-purple) / 0.10) 0, transparent 40%);
+  }
+
+  /* Shimmery progress bar fill */
+  .shimmer-fill {
+    background: linear-gradient(90deg,
+      hsl(var(--brand-orange)) 0%,
+      hsl(27 80% 70%) 50%,
+      hsl(var(--brand-orange)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2.4s linear infinite;
+  }
+}
+
+/* === Keyframes === */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40%           { opacity: 1; transform: scale(1); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes check-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes drift {
+  0%   { transform: translate(0,0) rotate(0deg); }
+  50%  { transform: translate(6px,-4px) rotate(0.5deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 hsl(var(--brand-orange) / 0.45); }
+  70%  { box-shadow: 0 0 0 14px hsl(var(--brand-orange) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--brand-orange) / 0); }
+}
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30%           { transform: translateY(-4px); opacity: 1; }
+}
+
+.animate-fade-in     { animation: fade-in 0.45s ease-out forwards; }
+.animate-pulse-dot   { animation: pulse-dot 1.4s infinite ease-in-out; }
+.animate-spin-slow   { animation: spin-slow 1.5s linear infinite; }
+.animate-check-pop   { animation: check-pop 0.5s ease-out forwards; }
+.animate-float-slow  { animation: float-slow 4s ease-in-out infinite; }
+.animate-drift       { animation: drift 12s ease-in-out infinite; }
+.animate-pulse-ring  { animation: pulse-ring 2s infinite; }
+.animate-typing      { animation: typing-bounce 1s infinite; }
