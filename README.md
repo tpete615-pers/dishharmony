@@ -4,6 +4,8 @@ Dish Harmony is a restaurant decision support app that helps users choose better
 
 The app is designed for the moment when a user is at or considering a restaurant and does not want to scan the full menu. Dish Harmony identifies the restaurant, gathers available menu or dish evidence, ranks orderable items against the user's profile, and presents three recommended picks with plain-language explanations.
 
+The app can be best tested at the following link: https://dishharmony.live/
+
 ## Project Overview
 
 Dish Harmony combines structured user input, restaurant search, menu and dish discovery, fallback data sources, and AI-generated explanations.
